@@ -28,7 +28,7 @@ jobs:
       # The tools clone over SSH first; here that becomes HTTPS, carrying a
       # read-only token when DOCS_REPOS_TOKEN is set, which the private repos
       # (blocks-pro, fields-pro, loops-and-logic-pro, template-system-pro,
-      # update-server, wp-editor-kit) need. Without it they keep their committed pages and
+      # wp-editor-kit) need. Without it they keep their committed pages and
       # the run shows a warning for each.
       - name: Let git reach the source repos
         env:

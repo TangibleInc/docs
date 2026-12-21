@@ -22,7 +22,6 @@ import { execSync } from 'child_process'
         'roller',
         'template-system',
         'template-system-pro',
-        'update-server',
         'updater',
         'wp-content-changes',
         'wp-editor-kit',

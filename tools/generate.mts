@@ -48,6 +48,9 @@ import { globby } from 'globby'
       'template-system',
       'update-server',
       'updater',
+      'wp-appearance',
+      'wp-content-changes',
+      'wp-package-translations',
     ].map((name) => ({
       name,
       files: [
@@ -55,6 +58,15 @@ import { globby } from 'globby'
           src: 'readme.md',
           dest: `modules/${name}`,
         },
+        // The JS half of wp-appearance
+        ...(name === 'wp-appearance'
+          ? [
+              {
+                src: 'js/readme.md',
+                dest: `modules/${name}`,
+              },
+            ]
+          : []),
         // Child modules
         ...(['framework', 'template-system'].includes(name)
           ? [
@@ -106,11 +118,13 @@ import { globby } from 'globby'
       for (const file of await globby(pattern, {
         cwd: repoPath,
         ignoreFiles: path.join(repoPath, '.gitignore'),
+        // README.md and readme.md alike
+        caseSensitiveMatch: false,
       })) {
         const srcFile = path.join(repoPath, file)
         const targetFile = path.join(
           dest,
-          path.relative(srcRoot, file.replace('readme.md', 'index.md'))
+          path.relative(srcRoot, file.replace(/readme\.md$/i, 'index.md'))
         )
 
         console.log(' ', file, '->', targetFile)
@@ -134,6 +148,8 @@ import { globby } from 'globby'
         const title = createTitle(targetDir.split('/').pop() || '')
           // Fix wrong title
           .replace('Loops And Logic', 'Loops & Logic')
+          .replace(/^Wp /, 'WP ')
+          .replace(/^Js$/, 'JavaScript')
 
         await fs.writeFile(
           targetFilePath,

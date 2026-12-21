@@ -4,8 +4,8 @@
   "scripts": {
     "start": "docusaurus start",
     "build": "docusaurus build",
-    "update": "tsx ./tools/install.ts",
-    "gen": "tsx ./tools/generate.ts",
+    "update": "tsx ./tools/install.mts",
+    "gen": "tsx ./tools/generate.mts",
     "docs": "docusaurus",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",

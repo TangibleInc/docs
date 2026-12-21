@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <Layout description={siteConfig.tagline}>
       <Hero />
-      <main className='container margin-bottom--xl'>
+      <main className={`container margin-bottom--xl ${styles.main}`}>
         <ul className={styles.grid}>
           {sections.map(({ title, description, to }) => (
             <li key={to}>

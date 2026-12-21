@@ -15,6 +15,10 @@
   justify-content: center;
 }
 
+.main {
+  padding-top: 3.5rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
@@ -30,7 +34,6 @@
 
 .grid :global(.card) {
   flex: 1;
-  min-height: 0;
 }
 
 .cardTitle {

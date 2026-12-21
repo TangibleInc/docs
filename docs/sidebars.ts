@@ -16,12 +16,6 @@ const sidebars: SidebarsConfig = {
 
   // Or create a sidebar manually
   mainSidebar: [
-    // 'index',
-    {
-      type: 'doc',
-      id: 'index',
-      label: 'Start',
-    },
     {
       type: 'doc',
       id: 'setup',

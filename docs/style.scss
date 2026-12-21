@@ -1,31 +1,414 @@
 // Docusaurus sets attribute `data-theme`
 $data-theme-prefix: '';
 
-// Docusaurus classic theme uses a CSS framework called Infima
-// Ideally it should be replaced entirely
+// Theme ported from docusaurus-internal-projects (src/css/custom.css)
+// so Tangible's Docusaurus sites share one look. Keep the two in sync.
+
+// Fonts
+
+@font-face {
+  font-family: Recoleta;
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url('/font/Recoleta-Regular.woff2') format('woff2'),
+    url('/font/Recoleta-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: Recoleta;
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url('/font/Recoleta-Bold.woff2') format('woff2'),
+    url('/font/Recoleta-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url('/font/nunito-sans-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url('/font/nunito-sans-700.woff2') format('woff2');
+}
 
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-font-size-base: 100%;
-  // --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+	--ifm-heading-font-family: Recoleta, Georgia, 'Times New Roman', serif;
+	--ifm-font-family-base: 'Nunito Sans', sans-serif;
+	--ifm-background-surface-color: var(--ifm-color-secondary-lightest);
+	--ifm-background-surface-color-alt: var(--ifm-color-secondary-light);
+	--ifm-color-primary: #6359D6;
+	--ifm-color-primary-dark: #5c4fe1;
+	--ifm-color-primary-darker: #3b31a3;
+	--ifm-color-primary-darkest: #1a154d;
+	--ifm-color-primary-light: #9E9CF6;
+	--ifm-color-primary-lighter: #E0DFFD;
+	--ifm-color-primary-lightest: #F0EEFD;
+	--ifm-color-secondary: #F8C565;
+	--ifm-color-secondary-dark: #936C21;
+	--ifm-color-secondary-darker: #31250d;
+	--ifm-color-secondary-darkest: #1f180a;
+	--ifm-color-secondary-light: #FFE6C0;
+	--ifm-color-secondary-lighter: #FFF3E0;
+	--ifm-color-secondary-lightest: #FDFAF8;
+	--ifm-color-gray-100: #ECF0F9;
+	--ifm-color-gray-200: #D4DCED;
+	--ifm-color-gray-300: #B3C0DB;
+	--ifm-color-gray-400: #97A5C4;
+	--ifm-color-gray-500: #737F9C;
+	--ifm-color-gray-600: #6A7895;
+	--ifm-color-gray-700: #5F697D;
+	--ifm-color-gray-800: #3B424E;
+	--ifm-color-gray-900: #18181a;
+	--ifm-color-content: var(--ifm-color-emphasis-900);
+	--ifm-hover-overlay: rgb(70, 88, 124, 5%);
+	--ifm-code-font-size: 95%;
+	--docusaurus-highlighted-code-line-bg: rgba(158, 156, 246, 0.14);
+	--ifm-global-shadow-lw: 0 2px 3px 0 rgba(0, 0, 0, 0.12);
+	--ifm-global-shadow-md: 0 3px 5px 0 rgba(0, 0, 0, 0.16);
+	--ifm-button-border-radius: 4px;
+	--ifm-button-font-weight: 600;
+	--ifm-h1-font-size: 2.4rem;
+	--ifm-h2-font-size: 2rem;
+	--ifm-h3-font-size: 1.6rem;
+	--ifm-h4-font-size: 1.4rem;
+	--ifm-h5-font-size: 1.2rem;
+	--ifm-h6-font-size: 1rem;
+	--ifm-heading-font-weight: 400;
+	--ifm-font-weight-semibold: 600;
+	--ifm-button-color: var(--ifm-color-white);
+	--ifm-button-background-color: var(--ifm-color-black);
+	--ifm-button-border-radius: 8px;
+	--ifm-button-border-width: 2px;
+	--ifm-button-border-color: currentcolor;
+	--ifm-button-padding-vertical: 0.5em;
+	--ifm-button-padding-horizontal: 0.85em;
+	--ifm-button-font-weight: 700;
+	--ifm-button-group-spacing-spaced: 16px;
+	--ifm-card-border-radius: 10px;
+	--ifm-card-border-color: var(--ifm-card-background-color);
+	--ifm-card-border-width: 2px;
+	--ifm-card-horizontal-spacing: 1.25rem;
+	--ifm-card-vertical-spacing: 1.25rem;
+	--ifm-card-background-color: var(--ifm-color-secondary-lighter);
+	--ifm-link-color: var(--ifm-color-primary-dark);
+	--ifm-link-hover-color: var(--ifm-color-primary-darker);
+	--ifm-navbar-link-hover-color: var(--ifm-color-primary);
+	--ifm-menu-color-active: var(--ifm-color-black);
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+.table-of-contents__link:hover, .table-of-contents__link:hover code, .table-of-contents__link--active, .table-of-contents__link--active code {
+	color: var(--ifm-link-color);
+}
+.footer--dark {
+	--ifm-footer-background-color: var(--ifm-color-primary-light);
+	--ifm-footer-color: var(--ifm-footer-link-color);
+	--ifm-footer-link-color: var(--ifm-font-color-base);
+	--ifm-footer-title-color: var(--ifm-font-color-base);
+	--ifm-footer-link-hover-color: var(--ifm-color-secondary);
+  }
+  [data-theme='dark'] .footer--dark {
+	--ifm-footer-background-color: var(--ifm-color-emphasis-100);
+  }
+  .footer__title {
+	font: bold var(--ifm-h4-font-size) / var(--ifm-heading-line-height) var(--ifm-heading-font-family);
+	margin-bottom: var(--ifm-heading-margin-bottom);
+  }
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+html[data-theme='dark'] {
+  	--docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+	--ifm-background-color: var(--ifm-color-secondary-darkest);
+	--ifm-background-surface-color: var(--ifm-color-secondary-darker);
+	--ifm-background-surface-color-alt: var(--ifm-color-secondary-dark);
+	--ifm-card-background-color: var(--ifm-color-secondary-darker);
+	--ifm-menu-color-active: var(--ifm-color-primary-lighter);
+	--ifm-link-color: var(--ifm-color-primary-lighter);
+	--ifm-breadcrumb-color-active: var(--ifm-color-primary-lighter);
+	--ifm-navbar-link-hover-color: var(--ifm-color-primary-lightest);
+	--ifm-link-hover-color: var(--ifm-color-primary-lightest);
+}
+
+.hero--primary {
+	--docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+	--ifm-hero-background-color: var(--ifm-color-primary-lighter);
+	--ifm-heading-color: var(--ifm-color-gray-1000);
+	--ifm-hero-text-color: var(--ifm-color-gray-1000);
+}
+
+[data-theme='dark'] .hero--primary {
+	--docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+	--ifm-hero-background-color: var(--ifm-color-emphasis-100);
+	--ifm-heading-color: var(--ifm-color-gray-1000);
+	--ifm-hero-text-color: var(--ifm-color-white);
+}
+.hero--primary h1 {
+	color: var(--ifm-hero-text-color);
+}
+
+.navbar__logo {
+  height: 2rem;
+  margin-right: 1.5rem;
+}
+
+.navbar__item {
+	font-size: 1rem;
+}
+
+input[type="date"],
+input[type="datetime-local"],
+input[type="file"],
+input[type="month"],
+input[type="password"],
+input[type="search"],
+input[type="time"],
+input[type="week"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="text"],
+input[type="url"],
+select,
+textarea {
+  border-radius: 10px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--ifm-color-secondary-light);
+  min-height: 2.5em;
+  font-size: 0.9rem;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out;
+}
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="file"]:focus,
+input[type="month"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="time"]:focus,
+input[type="week"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="text"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ifm-color-primary-light);
+  box-shadow: none;
+  outline: 0;
+}
+input[type="color"] {
+  block-size: 3.5em;
+  max-width: 3.5em;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 10px;
+  border-color: var(--ifm-color-secondary-light);
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+input[type="color"]:hover {
+	background-color: var(--ifm-color-secondary-light);
+}
+input[type="color"]:focus {
+	border-color: var(--ifm-color-primary-light);
+}
+input[type="file"]::file-selector-button {
+	font-family: var(--ifm-font-family-base);
+	color: var(--ifm-button-color);
+	background-color: var(--ifm-button-background-color);
+	border: 0;
+	border-radius: var(--ifm-button-border-radius);
+	font-weight: var(--ifm-button-font-weight);  
+	transition: all 0.2s ease-in-out;
+	cursor: pointer;
+}
+input[type="file"]:hover::file-selector-button {
+	background-color: var(--ifm-color-secondary);
+	color: var(--ifm-color-black);	
+}
+.button {
+	font-size: calc(1rem * var(--ifm-button-size-multiplier));
+	line-height: 1.4;
+	box-shadow: 5px 5px 0 var(--ifm-button-shadow-color, var(--ifm-color-black));
+	transition-property: box-shadow, -ms-transform, background-color, border-color;
+	transition-property: box-shadow, -webkit-transform, background-color, border-color;
+	transition-property: box-shadow, transform, background-color, border-color;
+	will-change: box-shadow, -ms-transform, background-color, border-color;
+	will-change: box-shadow, -webkit-transform, background-color, border-color;
+	will-change: box-shadow, transform, background-color, border-color;
+	-ms-transform: translatey(0);
+	-webkit-transform: translatey(0);
+	transform: translatey(0);
+}
+.button:hover {
+  --ifm-button-background-color: var(--ifm-color-secondary);
+  --ifm-button-border-color: var(--ifm-color-black);
+  --ifm-button-color: var(--ifm-color-black);
+	text-decoration: none;
+}
+.button:focus {
+	-ms-transform: translate(2px, 2px);
+	-webkit-transform: translate(2px, 2px);
+	transform: translate(2px, 2px);
+	box-shadow: 2px 2px 0 var(--ifm-button-shadow-color, var(--ifm-color-black));
+}
+.button-group-spaced {
+  display: inline-flex;
+  gap: var(--ifm-button-group-spacing-spaced);
+}
+.button:where(.button--lg) {
+  --ifm-button-size-multiplier: 1.5;
+  --ifm-button-font-weight: 400;
+  font-family: var(--ifm-heading-font-family);
+}
+.button:where(.button--outline) {
+  --ifm-button-background-color: var(--ifm-color-secondary);
+  --ifm-button-border-color: var(--ifm-color-content);
+  --ifm-button-shadow-color: var(--ifm-button-background-color);
+  --ifm-button-color: var(--ifm-color-content);
+  background-color: transparent;
+}
+.button:where(.button--outline):hover, .button:where(.button--outline):focus {
+  --ifm-button-background-color: var(--ifm-color-secondary);
+  --ifm-button-border-color: var(--ifm-color-content);
+  background-color: var(--ifm-button-background-color);
+}
+.button:where(.button--primary) {
+  --ifm-button-background-color: var(--ifm-color-black);
+  --ifm-button-border-color: var(--ifm-color-white);  
+  --ifm-button-color: var(--ifm-color-white);
+}
+.button:where(.button--primary):hover, .button:where(.button--primary):focus {
+  --ifm-button-background-color: var(--ifm-color-primary-light);
+  --ifm-button-border-color: var(--ifm-color-black);  
+  --ifm-button-color: var(--ifm-color-black);
+}
+.button:where(.button--secondary) {
+  --ifm-button-background-color: var(--ifm-color-secondary);
+  --ifm-button-border-color: var(--ifm-color-black);  
+  --ifm-button-color: var(--ifm-color-black);
+  color: var(--ifm-button-color) !important;
+}
+.card {
+	--ifm-code-font-size: 12px;
+	color: var(--ifm-color-content);
+  	border: var(--ifm-card-border-width) solid var(--ifm-card-border-color);
+	min-height: 180px;
+  	box-shadow: unset;
+}
+.card.card--has-layout-inline {
+	flex-direction: row;
+	align-items: center;
+}
+
+.card.card--has-layout-inline .card__links {
+	display: flex;
+	column-gap: 1em;
+}
+a.card {
+	text-decoration: none;
+	-webkit-transition: .2s ease-in-out;
+  transition: .2s ease-in-out;
+  transition-property: border-color;
+  transition-property: border-color;
+  transition-property: border-color;
+}
+a.card:hover, a.card:focus {
+	color: var(--ifm-color-content);
+	text-decoration: none;
+  --ifm-card-border-color: var(--ifm-color-primary-dark);
+}
+.col .card {
+	min-height: 100%;
+}
+.video-responsive {
+  position: relative;
+  aspect-ratio: 16 / 9;
+	border-radius: 4px;
+	box-shadow: 0 3px 0 var(--ifm-card-border-color);
+	border: 1px solid var(--ifm-card-border-color);
+}
+
+.video-responsive iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	border-radius: 3px;
+	height: 100%;
+}
+
+.markdown img {
+	border-radius: 33px;
+	margin-block: 1em;
+	border: 1px solid var(--ifm-color-gray-100);
+}
+.markdown > .card,
+.markdown > .video-responsive {
+	margin-block: 1em;
+}
+.theme-admonition div[class^="admonitionHeading"] {
+	text-transform: capitalize;
+}
+.hero + main {
+	padding-top: 56px;
+}
+
+.photo-gallery {
+	display: grid;
+	column-gap: 1rem;
+}
+.photo-gallery > p {
+	margin: unset;
+}
+.markdown figure img {
+	margin-block: 0;
+}
+figcaption {
+	font-size: 14px;
+	line-height: 1.2;
+	text-align: center;
+	color: var(--ifm-font-color-secondary);
+}
+.photo-gallery figure {
+	margin: unset;
+}
+@media(min-width: 500px) {
+	.photo-gallery {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media(min-width: 992px) {
+	.photo-gallery {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+// Docs-site specifics (not in internal-projects)
 
 @media screen and (min-width: 997px) {
   .navbar__logo {
     margin-right: 0.75rem;
   }
-}
-
-.footer {
-  --ifm-footer-background-color: #ffffff;
-  box-shadow: var(--ifm-navbar-shadow);
 }
 
 .markdown nav {
@@ -35,46 +418,17 @@ $data-theme-prefix: '';
 }
 
 .theme-doc-sidebar-menu {
-
   font-size: 92%;
   margin-bottom: 1rem;
 
-  .menu__link {
-    // .375 .75
-    // --ifm-menu-link-padding-vertical: .25rem;
-    // --ifm-menu-link-padding-horizontal: .25rem;
-    // padding: var(--ifm-menu-link-padding-vertical) var(--ifm-menu-link-padding-horizontal);
-  }
-
   hr {
-    --ifm-hr-margin-vertical: 1rem; // 1.5
+    --ifm-hr-margin-vertical: 1rem;
     background-color: var(--ifm-toc-border-color);
   }
 
   .sidebar-section-title {
-    margin: -.25rem 0 .75rem .75rem; font-weight: bold
-  }  
-}
-
-// Headings
-
-.markdown h1:first-child {
-  --ifm-h1-font-size: 2.2rem;
-}
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-
-  .footer {
-    --ifm-footer-background-color: #242526; // #303846
+    margin: -.25rem 0 .75rem .75rem;
+    font-weight: bold;
   }
 }
 

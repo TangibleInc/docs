@@ -7,7 +7,7 @@ const title = 'Tangible Developer Documentation'
 // https://docusaurus.io/docs/next/api/themes/configuration
 const config: Config = {
   title,
-  tagline: 'Documentation for developers',
+  tagline: "Guides and reference for working with Tangible's tooling, modules, and plugins",
 
   favicon: 'img/favicon.ico',
 

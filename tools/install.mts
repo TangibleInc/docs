@@ -24,10 +24,19 @@ import { execSync } from 'child_process'
         'template-system-pro',
         'update-server',
         'updater',
+        'wp-content-changes',
+        'wp-editor-kit',
+        'wp-package-translations',
       ].map((name) => ({
         git: `git@github.com:tangibleinc/${name}`,
         dest: `vendor/tangible/${name}`,
       })),
+      // Default branch is trunk, not main
+      {
+        git: 'git@github.com:tangibleinc/wp-appearance',
+        branch: 'trunk',
+        dest: 'vendor/tangible/wp-appearance',
+      },
     ],
   })
 })()
@@ -46,6 +55,7 @@ async function installCommand({
   shouldUpdate?: boolean
 }) {
   const dirsCreated = {}
+  const failed: string[] = []
 
   for (const { git, branch = 'main', dest } of install) {
     if (!dest) {
@@ -94,6 +104,7 @@ async function installCommand({
         if (git === fallbackGit) {
           console.log('Git clone failed')
           console.error(e)
+          failed.push(slug)
         } else {
           console.log(
             "Git did't work with SSH protocol. Trying fallback with HTTPS."
@@ -104,6 +115,7 @@ async function installCommand({
             await run(fallbackCommand, options)
           } catch (e) {
             console.error(e)
+            failed.push(slug)
           }
         }
       }
@@ -127,6 +139,16 @@ async function installCommand({
         }
       )
     }
+  }
+
+  /**
+   * A repo that can't be fetched keeps its last generated pages, so say so
+   * instead of passing quietly. In GitHub Actions this shows as a warning on
+   * the run (a private repo needs the DOCS_REPOS_TOKEN secret).
+   */
+  for (const slug of failed) {
+    const message = `Could not fetch ${slug}: its pages keep their last generated copy`
+    console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : message)
   }
 }
 

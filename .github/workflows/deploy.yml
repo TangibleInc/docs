@@ -3,6 +3,10 @@ name: Deploy
 on:
   push:
     branches: [ "main" ]
+  # Weekly, so the modules' and plugins' pages follow their repos without
+  # anyone running `npm run update && npm run gen` by hand: Mondays 06:00 UTC
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -15,11 +19,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm install
+
+      # The tools clone over SSH first; here that becomes HTTPS, carrying a
+      # read-only token when DOCS_REPOS_TOKEN is set, which the private repos
+      # (blocks-pro, fields-pro, loops-and-logic-pro, template-system-pro,
+      # update-server, wp-editor-kit) need. Without it they keep their committed pages and
+      # the run shows a warning for each.
+      - name: Let git reach the source repos
+        env:
+          DOCS_REPOS_TOKEN: ${{ secrets.DOCS_REPOS_TOKEN }}
+        run: |
+          if [ -n "$DOCS_REPOS_TOKEN" ]; then
+            base="https://x-access-token:${DOCS_REPOS_TOKEN}@github.com/"
+          else
+            base="https://github.com/"
+          fi
+          git config --global url."$base".insteadOf "git@github.com:"
+          git config --global --add url."$base".insteadOf "https://github.com/"
+
+      - run: npm run update
+      - run: npm run gen
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

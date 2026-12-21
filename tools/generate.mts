@@ -46,7 +46,6 @@ import { globby } from 'globby'
       'roller',
       // 'template-system-pro',
       'template-system',
-      'update-server',
       'updater',
       'wp-appearance',
       'wp-content-changes',

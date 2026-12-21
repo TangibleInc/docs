@@ -25,6 +25,7 @@ import { execSync } from 'child_process'
         'update-server',
         'updater',
         'wp-content-changes',
+        'wp-editor-kit',
         'wp-package-translations',
       ].map((name) => ({
         git: `git@github.com:tangibleinc/${name}`,

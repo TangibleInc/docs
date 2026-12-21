@@ -50,6 +50,7 @@ import { globby } from 'globby'
       'updater',
       'wp-appearance',
       'wp-content-changes',
+      'wp-editor-kit',
       'wp-package-translations',
     ].map((name) => ({
       name,

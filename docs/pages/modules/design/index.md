@@ -62,7 +62,6 @@ Framework's [Design module](/modules/framework/design) bundles the Tangible logo
 Earlier design research. These repos are all archived and kept for reference:
 
 - [design](https://github.com/TangibleInc/design)
-- [design-notes-v7-radix](https://github.com/TangibleInc/design-notes-v7-radix)
 - [design-notes-v6-boots](https://github.com/TangibleInc/design-notes-v6-boots)
 - [design-notes-v4-pico](https://github.com/TangibleInc/design-notes-v4-pico)
 - [design-notes-v3](https://github.com/TangibleInc/design-notes-v3)

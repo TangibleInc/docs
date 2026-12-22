@@ -37,7 +37,6 @@ import { globby } from 'globby'
     // Modules - Shared features for plugins
     ...[
       'create',
-      'design',
       // 'fields-pro',
       'fields',
       'framework',

@@ -10,7 +10,6 @@ import { execSync } from 'child_process'
       ...[
         'blocks',
         'blocks-pro',
-        'design',
         'create',
         'fields',
         'fields-pro',

@@ -179,20 +179,6 @@ For dev dependencies, add the option `--dev`. These typically include optionally
       zip: 'https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip',
       dest: 'vendor/tangible-dev/woocommerce',
     },
-
-    // LearnDash
-    {
-      zip: 'https://static.tangible.one/vendor/sfwd-lms.zip',
-      dest: 'vendor/tangible-dev/sfwd-lms'
-    },
-    {
-      zip: 'https://static.tangible.one/vendor/learndash-course-grid.zip',
-      dest: 'vendor/tangible-dev/learndash-course-grid'
-    },
-    {
-      zip: 'https://static.tangible.one/vendor/learndash-hub.zip',
-      dest: 'vendor/tangible-dev/learndash-hub'
-    },
   ],
 }
 ```
@@ -325,7 +311,7 @@ Read the documentation for the [Build Pipeline](/modules/pipeline) using [GitHub
 
 Copy the folder `.github` from the [Example Plugin](https://github.com/TangibleInc/example-plugin). The workflow files are the same for all plugins, so they don't need to be updated.
 
-For reference, here's the old pipeline [v1](https://bitbucket.org/tangibleinc/tangible-pipeline) and [v2](https://bitbucket.org/tangibleinc/tangible-pipeline-v2/) using Bitbucket.
+For reference, here's the old [pipeline v2](https://bitbucket.org/tangibleinc/tangible-pipeline-v2/) using Bitbucket.
 
 ## Assets bundler
 

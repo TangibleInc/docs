@@ -37,13 +37,13 @@ The package includes a WordPress admin theme, so components in plugin admin scre
 
 ## Icons
 
-The `Icon` component draws from a registry of 290 icons in seven sets, such as `system`, `lms` and `reaction`. Reference an icon by its path; names are typed, so a typo fails typecheck. Add `label` when the icon carries meaning, and leave it out when it's decorative.
+The `Icon` component draws from a registry of more than 300 icons. Reference an icon by its name: outline is the default, and filled versions end in `-solid`. Names are typed, so a typo fails typecheck. Add `label` when the icon carries meaning, and leave it out when it's decorative.
 
 ```tsx
 import { Icon } from '@tangible/ui'
 
-<Icon name="system/check" />
-<Icon name="system/lock" label="Locked" />
+<Icon name="check" />
+<Icon name="lock-solid" label="Locked" />
 ```
 
 Browse them in [Storybook](https://design.tangible.one/docs/components/icon). `@tangible/ui/icons/manifest` is the machine-readable list.

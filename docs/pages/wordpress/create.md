@@ -37,4 +37,4 @@ cd example
 npm run start
 ```
 
-As indicated, change to the project directory and run the `start` script. This serves a self-contained local site running on WordPress Playground.
+As indicated, change to the project directory and run the `start` script. For a plugin, this starts a local site using [`wp-env`](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/), which requires Docker. For a theme, it serves a self-contained local site running on WordPress Playground.
